@@ -1,0 +1,188 @@
+-- Visual Brainrot Duper (White Fill Edition)
+-- Theme: Blue Galaxy 
+
+local Player = game.Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+local TweenService = game:GetService("TweenService")
+
+-- Create ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "GalaxyDuper_WhiteFill"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 450, 0, 600)
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -300)
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 10, 40)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 20)
+UICorner.Parent = MainFrame
+
+-- Live Galaxy Background
+local StarField = Instance.new("Frame")
+StarField.Size = UDim2.new(2, 0, 2, 0)
+StarField.BackgroundTransparency = 1
+StarField.Parent = MainFrame
+
+for i = 1, 150 do
+    local star = Instance.new("Frame")
+    star.Size = UDim2.new(0, math.random(1, 4), 0, math.random(1, 4))
+    star.Position = UDim2.new(math.random(), 0, math.random(), 0)
+    star.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    star.BackgroundTransparency = math.random(0.1, 0.5)
+    star.Parent = StarField
+    Instance.new("UICorner", star).CornerRadius = UDim.new(1, 0)
+end
+
+task.spawn(function()
+    while true do
+        StarField.Position = UDim2.new(0, 0, 0, 0)
+        local t = TweenService:Create(StarField, TweenInfo.new(30, Enum.EasingStyle.Linear), {Position = UDim2.new(-0.5, 0, -0.5, 0)})
+        t:Play()
+        t.Completed:Wait()
+    end
+end)
+
+-- Header Text
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 80)
+Title.Text = "DUPE BRAINROT"
+Title.TextColor3 = Color3.fromRGB(100, 200, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextScaled = true
+Title.BackgroundTransparency = 1
+Title.Parent = MainFrame
+
+-- Brainrot Selection List
+local SelectionFrame = Instance.new("ScrollingFrame")
+SelectionFrame.Size = UDim2.new(0.9, 0, 0, 240)
+SelectionFrame.Position = UDim2.new(0.05, 0, 0.15, 0)
+SelectionFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+SelectionFrame.BackgroundTransparency = 0.4
+SelectionFrame.CanvasSize = UDim2.new(0, 0, 12, 0)
+SelectionFrame.ScrollBarThickness = 10
+SelectionFrame.Parent = MainFrame
+
+local UIList = Instance.new("UIListLayout")
+UIList.Parent = SelectionFrame
+UIList.Padding = UDim.new(0, 10)
+
+local BrainrotItems = {
+    "Strawberry Elephant", "Meowl", "Skibidi Toilet", "Headless Horseman", "Griffin", 
+    "Hydra Dragon Cannelloni", "Dragon Gingerini", "Dragon Cannelloni", "Love Love Bear", 
+    "Hydra Bunny", "Bunny and Eggy", "Cerberus", "Celestial Pegasus", "Popcuru and Fizzuru", 
+    "Rosey and Teddy", "Capitano Moby", "Los Primos", "Esok Sekolah", "Cooki and Milki", 
+    "Burguro and Fryuro", "Ketupat Bros", "Reinito Sleighito", "Fortunu and Cashuru", 
+    "Los Amigos", "La Secret Combinasion", "Foxini Lanternini", "Fragrama and Chocrama", 
+    "La Casa Boo", "La Food Combinasion", "Boppin Bunny", "Spooky and Pumpky", 
+    "Hokka Horloge", "Ventoliero Pavonero", "Quackini Snackini", "Cloverat Clapat", 
+    "Chillin Chili", "Money Money Reindeer", "Chipso and Queso", "Eviledon", 
+    "Los Tacoritas", "Lovin Rose", "Tang Tang Keletang", "Dug Dug Dug", "Ketupat Kepat", 
+    "La Taco Combinasion", "Tictac Sahur", "La Romantic Grande", "La Supreme Combinasion", 
+    "Orcaledon", "Swaggy Bros", "Ketchuru and Musturu", "Gold Gold Gold", "Jolly Jolly Sahur", 
+    "Nacho Spyder", "Rosetti Tualetti", "Hopilikalika Hopilikalako", "Spaghetti Tualetti", 
+    "Festive 67", "Los Spaghettis", "Sammyni Fattini", "Fragola la la la"
+}
+
+local selectedItem = "None"
+local ItemDisplay = Instance.new("TextLabel")
+ItemDisplay.Size = UDim2.new(0.9, 0, 0, 45)
+ItemDisplay.Position = UDim2.new(0.05, 0, 0.58, 0)
+ItemDisplay.Text = "CHOOSE A BRAINROT"
+ItemDisplay.TextColor3 = Color3.new(1, 1, 1)
+ItemDisplay.Font = Enum.Font.GothamBold
+ItemDisplay.TextScaled = true
+ItemDisplay.BackgroundTransparency = 1
+ItemDisplay.Parent = MainFrame
+
+for _, name in pairs(BrainrotItems) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, 0, 0, 50)
+    btn.BackgroundColor3 = Color3.fromRGB(50, 80, 180)
+    btn.Text = name:upper()
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 22
+    btn.Parent = SelectionFrame
+    Instance.new("UICorner", btn)
+    
+    btn.MouseButton1Click:Connect(function()
+        selectedItem = name
+        ItemDisplay.Text = "SELECTED: " .. name:upper()
+        ItemDisplay.TextColor3 = Color3.fromRGB(255, 255, 100)
+    end)
+end
+
+-- LOADING BAR AREA
+local LoadBg = Instance.new("Frame")
+LoadBg.Size = UDim2.new(0.9, 0, 0, 40)
+LoadBg.Position = UDim2.new(0.05, 0, 0.70, 0)
+LoadBg.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+LoadBg.BorderSizePixel = 0
+LoadBg.Parent = MainFrame
+Instance.new("UICorner", LoadBg)
+
+-- This is the bar that fills with White
+local WhiteFill = Instance.new("Frame")
+WhiteFill.Size = UDim2.new(0, 0, 1, 0)
+WhiteFill.BackgroundColor3 = Color3.new(1, 1, 1) -- Pure White
+WhiteFill.BorderSizePixel = 0
+WhiteFill.Parent = LoadBg
+Instance.new("UICorner", WhiteFill)
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, 0, 0, 45)
+StatusLabel.Position = UDim2.new(0, 0, 1.2, 0)
+StatusLabel.Text = "SYSTEM IDLE"
+StatusLabel.TextColor3 = Color3.new(1, 1, 1)
+StatusLabel.Font = Enum.Font.GothamBold
+StatusLabel.TextScaled = true
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Parent = LoadBg
+
+-- Start Button
+local StartBtn = Instance.new("TextButton")
+StartBtn.Size = UDim2.new(0.7, 0, 0, 65)
+StartBtn.Position = UDim2.new(0.15, 0, 0.86, 0)
+StartBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+StartBtn.Text = "START DUPE"
+StartBtn.TextColor3 = Color3.new(1, 1, 1)
+StartBtn.Font = Enum.Font.GothamBold
+StartBtn.TextSize = 28
+StartBtn.Parent = MainFrame
+Instance.new("UICorner", StartBtn)
+
+StartBtn.MouseButton1Click:Connect(function()
+    if selectedItem == "None" then
+        StatusLabel.Text = "ERROR: SELECT ITEM"
+        return
+    end
+    
+    StartBtn.Visible = false
+    StatusLabel.Text = "WAIT FOR 30 SECONDS ITS DUPING!"
+    StatusLabel.TextColor3 = Color3.new(1, 1, 1)
+    
+    -- Reset fill
+    WhiteFill.Size = UDim2.new(0, 0, 1, 0)
+    
+    -- Animate fill to 100% (White) over 30 seconds
+    local fillTween = TweenService:Create(WhiteFill, TweenInfo.new(30, Enum.EasingStyle.Linear), {Size = UDim2.new(1, 0, 1, 0)})
+    fillTween:Play()
+    
+    task.wait(30)
+    
+    StatusLabel.Text = "DUPE COMPLETE! (VISUAL)"
+    StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 150)
+    
+    task.wait(5)
+    StartBtn.Visible = true
+    WhiteFill.Size = UDim2.new(0, 0, 1, 0)
+    StatusLabel.Text = "SYSTEM IDLE"
+    StatusLabel.TextColor3 = Color3.new(1, 1, 1)
+end)
